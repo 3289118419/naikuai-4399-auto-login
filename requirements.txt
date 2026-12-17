@@ -1,0 +1,13 @@
+# 奶块后台上号器 依赖清单
+# 安装：双击「安装依赖.bat」，或在本目录执行：
+#   py -3.12 -m pip install -r requirements.txt
+
+PySide6>=6.5        # Win11 界面
+pywin32>=306        # 窗口枚举 / 后台点击 / 取色 / 进程
+requests>=2.28      # 4399 登录
+pycryptodome>=3.19  # 登录密码 AES 加密
+ddddocr>=1.4.7      # 验证码识别（首次会联网下载模型）
+onnxruntime>=1.15   # ddddocr 推理引擎
+Pillow>=9.5         # ddddocr 与图片处理依赖
+numpy>=1.24         # ddddocr / 模板匹配依赖
+opencv-python>=4.8  # 模板识图加速（可选，未安装时自动回退 numpy 匹配）

@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 奶块后台上号器 运行时与隐私目录（防止误提交账号/Cookie/日志）
+logs/*
+!logs/.gitkeep
+data/cookies/*
+!data/cookies/.gitkeep
+data/templates/*
+!data/templates/.gitkeep
+账号库/*.txt
+!账号库/默认.txt
+

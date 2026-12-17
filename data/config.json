@@ -1,0 +1,189 @@
+{
+  "game_exe": "",
+  "instance_root": "",
+  "concurrent": 4,
+  "reuse_cookie": true,
+  "disclaimer_accepted": false,
+  "use_updater": false,
+  "hide_login_window": true,
+  "auto_login_click": true,
+  "auto_notice": true,
+  "login_topmost": false,
+  "quiet_launch": true,
+  "theme": "light",
+  "accent": "#0067C0",
+  "window_class": "CIrrDeviceWin32",
+  "window_title": "奶块",
+  "login_point": [
+    357,
+    418
+  ],
+  "login_color": "#ffffff",
+  "notice_point": [
+    1513,
+    203
+  ],
+  "done_point": [
+    522,
+    648
+  ],
+  "done_color": "#e3cc0c",
+  "login_detect": {
+    "mode": "color",
+    "template": "",
+    "threshold": 0.85,
+    "offset": [
+      0,
+      0
+    ],
+    "point": [
+      357,
+      418
+    ],
+    "color": "#ffffff"
+  },
+  "notice_detect": {
+    "mode": "coord",
+    "template": "",
+    "threshold": 0.85,
+    "offset": [
+      0,
+      0
+    ],
+    "point": [
+      1513,
+      203
+    ]
+  },
+  "done_detect": {
+    "mode": "combo",
+    "port": 4001,
+    "template": "",
+    "threshold": 0.85,
+    "point": [
+      522,
+      648
+    ],
+    "color": "#e3cc0c"
+  },
+  "active_library": "默认.txt",
+  "rename_windows": true,
+  "click_mode": "auto",
+  "click_steps": [
+    {
+      "name": "登入区服",
+      "enabled": true,
+      "mode": "coord",
+      "point": [
+        1183,
+        463
+      ],
+      "template": "",
+      "threshold": 0.85,
+      "offset": [
+        0,
+        0
+      ],
+      "target": "game",
+      "row_height": 0,
+      "delay": 2.0
+    },
+    {
+      "name": "登入游戏",
+      "enabled": true,
+      "mode": "coord",
+      "point": [
+        903,
+        865
+      ],
+      "template": "",
+      "threshold": 0.85,
+      "offset": [
+        0,
+        0
+      ],
+      "target": "game",
+      "row_height": 0,
+      "delay": 4.0
+    },
+    {
+      "name": "步骤三",
+      "enabled": false,
+      "mode": "coord",
+      "point": [
+        -1,
+        -1
+      ],
+      "template": "",
+      "threshold": 0.85,
+      "offset": [
+        0,
+        0
+      ],
+      "target": "game",
+      "row_height": 0,
+      "delay": 1.5
+    },
+    {
+      "name": "步骤四",
+      "enabled": false,
+      "mode": "coord",
+      "point": [
+        -1,
+        -1
+      ],
+      "template": "",
+      "threshold": 0.85,
+      "offset": [
+        0,
+        0
+      ],
+      "target": "game",
+      "row_height": 0,
+      "delay": 1.5
+    },
+    {
+      "name": "步骤五",
+      "enabled": false,
+      "mode": "coord",
+      "point": [
+        -1,
+        -1
+      ],
+      "template": "",
+      "threshold": 0.85,
+      "offset": [
+        0,
+        0
+      ],
+      "target": "game",
+      "row_height": 0,
+      "delay": 1.5
+    },
+    {
+      "name": "步骤六",
+      "enabled": false,
+      "mode": "coord",
+      "point": [
+        -1,
+        -1
+      ],
+      "template": "",
+      "threshold": 0.85,
+      "offset": [
+        0,
+        0
+      ],
+      "target": "game",
+      "row_height": 0,
+      "delay": 1.5
+    }
+  ],
+  "step_retries": 0,
+  "extra_instances": [],
+  "icon_path": "",
+  "window": {
+    "w": 1160,
+    "h": 820
+  }
+}
