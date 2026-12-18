@@ -600,9 +600,9 @@ class SettingsDialog(QDialog):
         self.tg_use_updater = self._toggle("use_updater", "通过启动器 updater.exe 启动",
                                            "默认关闭（直接启动 netcraft.exe 跳过新版启动窗口）；需要更新游戏时可临时开启。")
         self.tg_login_click = self._toggle("auto_login_click", "自动处理登录窗口",
-                                           "后台识图或取色点击 4399 登录页确认按钮，不抢焦点。")
+                                           "后台识图或取色点击 4399 登录小窗的绿色登录按钮，不抢焦点。")
         self.tg_notice = self._toggle("auto_notice", "自动关闭公告弹窗",
-                                      "按下方高级设定识别并关闭游戏公告弹窗。")
+                                      "按下方高级设定识别并关闭登录/进服前的公告弹窗。")
         self.tg_topmost = self._toggle("login_topmost", "登录窗口置顶",
                                        "上号时把 4399 登录窗口放在最前（与「隐藏登录窗口」互斥）。")
         self.tg_quiet = self._toggle("quiet_launch", "安静启动",
@@ -725,11 +725,11 @@ class SettingsDialog(QDialog):
                             "支持调整相似度。「行高」按账号区服号自动下移，不需要填 0。"))
         v.addWidget(card)
 
-        # ---- 高级（全部用户可自定义：登录白点 / 公告检测 / 完成判定 / 窗口匹配） ----
-        card = Card("高级", "默认 1920×1080 标定；登录白点 / 公告检测 / 完成判定均可自定义")
+        # ---- 高级（全部用户可自定义：登录按钮 / 公告检测 / 完成判定 / 窗口匹配） ----
+        card = Card("高级", "默认 1920×1080 标定；登录按钮 / 公告检测 / 完成判定均可自定义")
         btn_1080_adv = QPushButton("套用 1920×1080 默认")
         btn_1080_adv.setObjectName("small")
-        btn_1080_adv.setToolTip("一键将登录白点、公告检测、完成判定恢复为 1920×1080 默认值")
+        btn_1080_adv.setToolTip("一键将登录按钮、公告检测、完成判定恢复为 1920×1080 默认值")
         btn_1080_adv.clicked.connect(self._apply_adv_1080p_defaults)
         card.add_header_widget(btn_1080_adv)
         self._build_advanced_card(card)
@@ -1511,11 +1511,11 @@ class SettingsDialog(QDialog):
         return {"widget": w, "x": sp_x, "y": sp_y, "color": ed_color, "swatch": swatch}
 
     def _build_advanced_card(self, card: Card):
-        # 1. 登录白点
+        # 1. 登录按钮（4399 小窗绿色按钮，旧称白点）
         ld = self._cfg.get("login_detect") or {}
         row1 = QHBoxLayout()
         row1.setSpacing(8)
-        lab1 = QLabel("登录白点")
+        lab1 = QLabel("登录按钮")
         lab1.setObjectName("sectionLabel")
         lab1.setFixedWidth(70)
         self.cmb_login_mode = QComboBox()
@@ -1526,16 +1526,16 @@ class SettingsDialog(QDialog):
             max(0, self.cmb_login_mode.findData(str(ld.get("mode", "image")))))
         row1.addWidget(lab1)
         row1.addWidget(self.cmb_login_mode)
-        row1.addWidget(help_ui.HelpButton("login_dot", "查看 4399 登录白点位置示意图（别错选游戏大窗口）"))
+        row1.addWidget(help_ui.HelpButton("login_dot", "查看 4399 绿色登录按钮位置示意图（别错选游戏大窗口）"))
         row1.addStretch(1)
         card.add_layout(row1)
 
         self.login_tpl_ui = self._build_tpl_block(
-            "login_dot", "登录白点", "login_only",
+            "login_dot", "登录按钮", "login_only",
             ld.get("template", ""), ld.get("threshold", 0.85),
             ld.get("offset", [0, 0]), with_offset=True, test_click=False)
         self.login_coord_ui = self._build_coord_block(
-            "登录白点", "login_only",
+            "登录按钮", "login_only",
             ld.get("point", self._cfg.get("login_point", [357, 418])),
             ld.get("color", self._cfg.get("login_color", "#ffffff")))
         card.add(self.login_tpl_ui["widget"])
@@ -1790,7 +1790,7 @@ class SettingsDialog(QDialog):
         self.ed_title.setText(d["window_title"])
         self._sync_advanced_visibility()
         self._adv_msg(
-            "已套用 1920×1080 高级默认预设（登录白点 357,418 #ffffff / 公告 1513,203 / 4001组合判定），点「保存」生效。",
+            "已套用 1920×1080 高级默认预设（登录按钮 357,418 #ffffff / 公告 1513,203 / 4001组合判定），点「保存」生效。",
             True)
 
     def _restore_defaults(self):
@@ -1825,7 +1825,7 @@ class SettingsDialog(QDialog):
         if root and not os.path.isdir(root):
             return self._error("实例根目录不存在，请重新选择。")
         for ed, name in (
-            (self.login_coord_ui["color"], "登录白点颜色"),
+            (self.login_coord_ui["color"], "登录按钮取色"),
             (self.done_coord_ui["color"], "完成检测颜色"),
         ):
             if winapi.hex_to_rgb(ed.text()) is None:
